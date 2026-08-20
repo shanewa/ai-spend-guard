@@ -1,0 +1,119 @@
+{
+  "name": "ai-spend-guard",
+  "displayName": "AI Spend Guard — GitHub Copilot Usage",
+  "description": "Status bar widget that tracks your GitHub Copilot premium request usage and overage spend.",
+  "version": "0.1.0",
+  "publisher": "shanewang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shanewang/ai-spend-guard"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "github",
+    "copilot",
+    "billing",
+    "usage",
+    "status bar"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiSpendGuard.refreshNow",
+        "title": "AI Spend Guard: Refresh Usage Now"
+      },
+      {
+        "command": "aiSpendGuard.showUsageReport",
+        "title": "AI Spend Guard: Show Usage Report (JSON)"
+      },
+      {
+        "command": "aiSpendGuard.toggleStatusBar",
+        "title": "AI Spend Guard: Toggle Status Bar Item"
+      },
+      {
+        "command": "aiSpendGuard.showOutputChannel",
+        "title": "AI Spend Guard: Show Output Log"
+      },
+      {
+        "command": "aiSpendGuard.updateToken",
+        "title": "AI Spend Guard: Set/Update GitHub Access"
+      },
+      {
+        "command": "aiSpendGuard.clearToken",
+        "title": "AI Spend Guard: Sign Out / Clear Stored Token"
+      },
+      {
+        "command": "aiSpendGuard.runDiagnostics",
+        "title": "AI Spend Guard: Run Diagnostics"
+      }
+    ],
+    "configuration": {
+      "title": "AI Spend Guard",
+      "properties": {
+        "aiSpendGuard.refreshIntervalMinutes": {
+          "type": "number",
+          "default": 15,
+          "minimum": 1,
+          "description": "How often (in minutes) to refresh Copilot usage from GitHub."
+        },
+        "aiSpendGuard.staleAfterMinutes": {
+          "type": "number",
+          "default": 120,
+          "minimum": 5,
+          "description": "Show a stale warning if no successful refresh happened within this many minutes."
+        },
+        "aiSpendGuard.statusBarFormat": {
+          "type": "string",
+          "default": "$(pulse) Copilot: ${premiumUsed} req · ${costUsd}",
+          "description": "Status bar template. Supports ${premiumUsed}, ${costUsd}, ${planLabel}, ${asOfDate}."
+        },
+        "aiSpendGuard.monthlyOverageBudgetUsd": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Warn once per day when this month's overage spend (USD) exceeds this amount. 0 disables the alert."
+        },
+        "aiSpendGuard.authMode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "pat"
+          ],
+          "default": "auto",
+          "description": "How to obtain a GitHub token: 'auto' tries the built-in VS Code GitHub login first and falls back to a personal access token; 'pat' always prompts for a personal access token."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "package": "vsce package --out dist-vsix/"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}
