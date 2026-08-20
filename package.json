@@ -4,6 +4,7 @@
   "description": "Status bar widget that tracks your GitHub Copilot premium request usage and overage spend.",
   "version": "0.1.0",
   "publisher": "shanewang",
+  "icon": "assets/ai-spend-guard_simple_logo.png",
   "license": "MIT",
   "repository": {
     "type": "git",
