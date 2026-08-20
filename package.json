@@ -106,7 +106,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "package": "vsce package --out dist-vsix/"
+    "package": "vsce package --out dist-vsix/ai-spend-guard.vsix"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
