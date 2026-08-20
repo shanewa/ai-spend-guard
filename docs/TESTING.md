@@ -9,6 +9,42 @@ This document explains how to validate the extension locally and install it in t
 - VS Code
 - A GitHub account with access to Copilot billing data
 
+## WSL2 testing
+
+The project can be tested from WSL2. Open an Ubuntu WSL2 terminal and use the Linux path
+for the project:
+
+```bash
+cd /mnt/c/Users/shanewa/WORK/SBC/code/ai-spend-guard
+```
+
+Install dependencies and run the checks from WSL2:
+
+```bash
+npm install
+npm run compile
+npm test
+```
+
+For a single validation command:
+
+```bash
+npm run compile && npm test
+```
+
+Keep Windows and WSL2 dependencies separate when possible. A `node_modules` directory
+installed by Windows may not contain Linux-specific optional packages required by tools such
+as Rollup. If WSL2 reports a missing Linux optional dependency, remove only the generated
+dependency directory and reinstall it from WSL2:
+
+```bash
+rm -rf node_modules
+npm install
+```
+
+The source files are configured to use LF line endings through `.gitattributes`, the local
+Git configuration, and `.editorconfig`.
+
 ## 1. Install dependencies
 
 From the project root:
