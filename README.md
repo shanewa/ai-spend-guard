@@ -1,5 +1,9 @@
 # AI Spend Guard
 
+<p align="center">
+  <img src="assets/ai-spend-guard_large_logo.png" alt="AI Spend Guard logo" width="320" />
+</p>
+
 Keep an eye on your GitHub Copilot spend without leaving VS Code. AI Spend Guard adds a
 status bar item that shows how many premium requests you've used this month and how much
 overage that has cost, refreshed automatically in the background.
