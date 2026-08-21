@@ -1,0 +1,2 @@
+- [VS Code 插件开发入门：从零开发一个实用的开发工具](https://augenstern.blog.csdn.net/article/details/161453471)
+- [手把手教你从零开发并发布VSCode插件：从想法到上架全流程](https://blog.csdn.net/weixin_28841265/article/details/163768699)

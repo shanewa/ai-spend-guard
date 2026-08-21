@@ -12,19 +12,19 @@ You need:
 - Node.js and npm
 - The `@vscode/vsce` package already listed in this project
 
-The publisher ID in `package.json` is currently `shanewang`. The Marketplace publisher ID and the manifest `publisher` value must match exactly.
+The publisher ID in `package.json` is currently `shanewa`. The Marketplace publisher ID and the manifest `publisher` value must match exactly.
 
 ## 1. Create a Marketplace publisher
 
 1. Open the Visual Studio Marketplace publisher management page:
    <https://marketplace.visualstudio.com/manage>
 2. Sign in with your Microsoft account.
-3. Create a publisher, or confirm that the existing publisher ID is `shanewang`.
+3. Create a publisher, or confirm that the existing publisher ID is `shanewa`.
 4. Use the same publisher ID in `package.json`:
 
 ```json
 {
-  "publisher": "shanewang"
+  "publisher": "shanewa"
 }
 ```
 
@@ -93,7 +93,7 @@ code --install-extension ./dist-vsix/ai-spend-guard.vsix
 From the project root:
 
 ```bash
-npx vsce login shanewang
+npx vsce login shanewa
 ```
 
 When prompted, enter the Azure DevOps PAT. `vsce` stores the credential in its local credential store; it is not added to the repository.
@@ -117,7 +117,7 @@ The version in `package.json` must be greater than the version already published
 The published extension will be available at a URL similar to:
 
 ```text
-https://marketplace.visualstudio.com/items?itemName=shanewang.ai-spend-guard
+https://marketplace.visualstudio.com/items?itemName=shanewa.ai-spend-guard
 ```
 
 Marketplace indexing and availability can take a short amount of time after publishing.
