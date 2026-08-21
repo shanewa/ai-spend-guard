@@ -42,8 +42,13 @@ export class StatusBarController {
   }
 
   private buildTooltip(snapshot: SpendSnapshot): string {
+    const sourceLabel =
+      snapshot.source === "local-estimate"
+        ? "Local estimate (Copilot Chat traces DB) — GitHub billing API unavailable"
+        : "GitHub billing API";
     const lines = [
       `Period: ${snapshot.periodYear}-${String(snapshot.periodMonth).padStart(2, "0")}`,
+      `Source: ${sourceLabel}`,
       `Premium requests used: ${snapshot.totalPremiumRequests}`,
       `Overage spend: $${snapshot.totalNetAmountUsd.toFixed(2)}`,
       "",

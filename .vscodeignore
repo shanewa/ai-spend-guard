@@ -12,6 +12,8 @@ data/**
 **/*.map
 **/*.ts
 node_modules/**
+!node_modules/sql.js/package.json
+!node_modules/sql.js/dist/sql-wasm.js
 coverage/**
 dist/**
 dist-vsix/**

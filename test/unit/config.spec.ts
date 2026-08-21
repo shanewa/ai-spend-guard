@@ -37,4 +37,16 @@ describe("readConfig", () => {
     __setConfig({ "aiSpendGuard.statusBarFormat": "" });
     expect(readConfig().statusBarFormat).toBe(configDefaults.statusBarFormat);
   });
+
+  it("falls back to 'auto' for an invalid dataSource", () => {
+    __setConfig({ "aiSpendGuard.dataSource": "bogus" });
+    expect(readConfig().dataSource).toBe("auto");
+  });
+
+  it("accepts 'github-api' and 'local-estimate' as dataSource values", () => {
+    __setConfig({ "aiSpendGuard.dataSource": "github-api" });
+    expect(readConfig().dataSource).toBe("github-api");
+    __setConfig({ "aiSpendGuard.dataSource": "local-estimate" });
+    expect(readConfig().dataSource).toBe("local-estimate");
+  });
 });

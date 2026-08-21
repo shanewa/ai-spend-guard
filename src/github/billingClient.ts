@@ -94,6 +94,7 @@ export function assembleSnapshot(response: PremiumRequestUsageResponse, year: nu
     periodMonth: month,
     totalPremiumRequests,
     totalNetAmountUsd,
-    byModel: [...byModelMap.values()].sort((a, b) => b.requests - a.requests)
+    byModel: [...byModelMap.values()].sort((a, b) => b.requests - a.requests),
+    source: "github-api"
   };
 }

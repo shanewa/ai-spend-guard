@@ -10,6 +10,7 @@ function makeSnapshot(overrides: Partial<SpendSnapshot> = {}): SpendSnapshot {
     totalPremiumRequests: 42,
     totalNetAmountUsd: 3.5,
     byModel: [{ model: "gpt-5", requests: 42, netAmountUsd: 3.5 }],
+    source: "github-api",
     ...overrides
   };
 }
@@ -33,5 +34,15 @@ describe("formatTemplate", () => {
   it("leaves unknown placeholders untouched", () => {
     const result = formatTemplate("${unknownVar}", makeSnapshot());
     expect(result).toBe("${unknownVar}");
+  });
+
+  it("substitutes source as GitHub for github-api snapshots", () => {
+    const result = formatTemplate("${source}", makeSnapshot({ source: "github-api" }));
+    expect(result).toBe("GitHub");
+  });
+
+  it("substitutes source as Local est. for local-estimate snapshots", () => {
+    const result = formatTemplate("${source}", makeSnapshot({ source: "local-estimate" }));
+    expect(result).toBe("Local est.");
   });
 });

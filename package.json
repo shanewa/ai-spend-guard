@@ -2,7 +2,7 @@
   "name": "ai-spend-guard",
   "displayName": "AI Spend Guard — GitHub Copilot Usage",
   "description": "Status bar widget that tracks your GitHub Copilot premium request usage and overage spend.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "shanewa",
   "icon": "assets/ai-spend-guard_simple_logo.png",
   "license": "MIT",
@@ -60,6 +60,10 @@
       {
         "command": "aiSpendGuard.runDiagnostics",
         "title": "AI Spend Guard: Run Diagnostics"
+      },
+      {
+        "command": "aiSpendGuard.enableLocalUsageEstimate",
+        "title": "AI Spend Guard: Enable Local Usage Estimate (No GitHub Token)"
       }
     ],
     "configuration": {
@@ -96,21 +100,35 @@
           ],
           "default": "auto",
           "description": "How to obtain a GitHub token: 'auto' tries the built-in VS Code GitHub login first and falls back to a personal access token; 'pat' always prompts for a personal access token."
+        },
+        "aiSpendGuard.dataSource": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "github-api",
+            "local-estimate"
+          ],
+          "default": "auto",
+          "description": "Where to read Copilot usage from. 'auto' uses the GitHub billing API and falls back to a local estimate from Copilot Chat's own traces database when GitHub rejects the request (e.g. enterprise-managed accounts) or no token is set up. 'github-api' never falls back. 'local-estimate' always reads only the local traces database (no GitHub token needed)."
         }
       }
     }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./",
+    "compile": "tsc -p ./ && node scripts/copy-wasm.js",
     "watch": "tsc -watch -p ./",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "package": "vsce package --out dist-vsix/ai-spend-guard.vsix"
   },
+  "dependencies": {
+    "sql.js": "^1.14.2"
+  },
   "devDependencies": {
     "@types/node": "^20.11.0",
+    "@types/sql.js": "^1.4.11",
     "@types/vscode": "^1.85.0",
     "@vitest/coverage-v8": "^2.1.0",
     "@vscode/vsce": "^3.2.0",

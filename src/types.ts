@@ -54,6 +54,24 @@ export interface SpendSnapshot {
   totalPremiumRequests: number;
   totalNetAmountUsd: number;
   byModel: ModelBreakdown[];
+  /** Where this snapshot came from: GitHub's own billing API, or a local on-disk estimate. */
+  source: "github-api" | "local-estimate";
+}
+
+/**
+ * One request-level row read from Copilot Chat's own local traces database.
+ * Used only when the GitHub billing API is unavailable for this account
+ * (e.g. enterprise-managed accounts) and only ever produces an estimate.
+ */
+export interface LocalTraceRow {
+  timestampMs: number;
+  model: string | null;
+  inputTokens: number;
+  outputTokens: number;
+  cachedTokens: number;
+  reasoningTokens: number;
+  /** Credits reported directly by Copilot Chat for this request, if present (1 credit = $0.01). */
+  credits: number | null;
 }
 
 export type GuardError =

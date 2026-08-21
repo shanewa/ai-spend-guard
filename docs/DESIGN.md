@@ -23,6 +23,30 @@ GitHub's API does not return a plan's total monthly premium-request allowance, s
 extension intentionally reports absolute usage/cost rather than a percentage — see the
 README's "Known limitations" section.
 
+## Local fallback data source
+
+Some GitHub accounts (notably enterprise-managed accounts) cannot read Copilot billing data
+through the personal API endpoint at all, regardless of token permissions. For these cases,
+`src/local/` reads request-level usage directly from Copilot Chat's own local traces
+database, which sits next to this extension's own globalStorage folder at
+`<globalStorage>/../github.copilot-chat/agent-traces.db`. This requires the VS Code setting
+`github.copilot.chat.otel.dbSpanExporter.enabled`, which the extension can turn on for the
+user via **AI Spend Guard: Enable Local Usage Estimate**, but never silently.
+
+`copilotTracesReader.ts` opens that SQLite file with `sql.js` (a WASM build with no native
+bindings, so it works identically across OS/architectures) and returns plain `LocalTraceRow`
+objects. `localUsageAggregator.ts` is a pure function, independent of `sql.js` and `vscode`,
+that turns those rows into the same `SpendSnapshot` shape the GitHub billing path produces —
+preferring the credit value Copilot Chat already recorded per request, and only estimating
+cost from token counts (via `modelPricing.ts`) when that value is absent. Every `SpendSnapshot`
+carries a `source: "github-api" | "local-estimate"` tag so the status bar, tooltip, and JSON
+report can always disclose which path produced a given number.
+
+In `dataSource: "auto"` (the default), `extension.ts` tries the GitHub billing API first and
+only reaches for the local traces database when there's no token yet or GitHub rejects the
+request for an account/permission reason (`bad_request`, `not_found`, `forbidden`). Users can
+also pin the extension to one source or the other via `aiSpendGuard.dataSource`.
+
 ## Module boundaries
 
 ```
@@ -34,6 +58,10 @@ src/
 ├── formatTemplate.ts        # pure status bar template substitution (unit-testable, no vscode import)
 ├── statusBarController.ts   # owns the StatusBarItem, renders snapshots/errors/tooltips
 ├── diagnostics.ts            # builds a self-troubleshooting report (auth mode, scopes, last error)
+├── local/
+│   ├── copilotTracesReader.ts  # reads Copilot Chat's local traces DB via sql.js (no GitHub API involved)
+│   ├── localUsageAggregator.ts # pure rows -> SpendSnapshot aggregation for the local fallback
+│   └── modelPricing.ts         # small built-in per-token pricing table used only when a row has no credit value
 └── github/
     ├── authManager.ts        # token resolution: VS Code GitHub session -> PAT (SecretStorage)
     └── billingClient.ts      # HTTP calls to api.github.com, response parsing/error mapping

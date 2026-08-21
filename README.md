@@ -22,6 +22,10 @@ overage that has cost, refreshed automatically in the background.
 - **Self-service diagnostics** — a single command dumps the current auth mode, resolved
   GitHub login, token scopes, and last error, so you can troubleshoot without digging through
   logs.
+- **Local usage estimate fallback** — when the GitHub billing API isn't reachable for your
+  account (for example, enterprise-managed accounts), AI Spend Guard can estimate your
+  Copilot spend from Copilot Chat's own local traces database instead, without any GitHub
+  token at all. The status bar and tooltip always show which source produced the numbers.
 
 ## Commands
 
@@ -34,6 +38,7 @@ overage that has cost, refreshed automatically in the background.
 | `AI Spend Guard: Set/Update GitHub Access` | (Re)authenticate — VS Code GitHub login or a PAT. |
 | `AI Spend Guard: Sign Out / Clear Stored Token` | Remove the stored personal access token. |
 | `AI Spend Guard: Run Diagnostics` | Show a JSON report for troubleshooting. |
+| `AI Spend Guard: Enable Local Usage Estimate (No GitHub Token)` | Turn on Copilot Chat's local traces database as a usage source. |
 
 ## Settings
 
@@ -44,6 +49,7 @@ overage that has cost, refreshed automatically in the background.
 | `aiSpendGuard.statusBarFormat` | `$(pulse) Copilot: ${premiumUsed} req · ${costUsd}` | Status bar template. Supports `${premiumUsed}`, `${costUsd}`, `${planLabel}`, `${asOfDate}`. |
 | `aiSpendGuard.monthlyOverageBudgetUsd` | `0` | Warn once per day when this month's overage spend exceeds this USD amount. `0` disables the alert. |
 | `aiSpendGuard.authMode` | `auto` | `auto` tries the built-in VS Code GitHub login first, then falls back to a PAT. `pat` always uses a personal access token. |
+| `aiSpendGuard.dataSource` | `auto` | `auto` prefers the GitHub billing API and falls back to the local traces database when GitHub rejects the request or no token is set up. `github-api` never falls back. `local-estimate` always reads only the local traces database. |
 
 ## Authentication & privacy
 
@@ -63,6 +69,24 @@ settings, then run **AI Spend Guard: Set/Update GitHub Access**. Create a fine-g
 PAT at <https://github.com/settings/personal-access-tokens> with **Account permissions >
 Plan: Read-only**. This GitHub PAT is different from the Azure DevOps PAT used to publish the
 extension.
+
+## Local usage estimate (no GitHub token required)
+
+Some GitHub accounts — most notably enterprise-managed accounts — cannot read Copilot billing
+data through the personal API endpoint at all (see **Known limitations** below). For these
+cases, AI Spend Guard can read request-level usage directly from Copilot Chat's own local
+traces database on disk, and estimate cost from it instead.
+
+To turn this on, run **AI Spend Guard: Enable Local Usage Estimate (No GitHub Token)**. This
+sets the VS Code setting `github.copilot.chat.otel.dbSpanExporter.enabled` to `true` (with
+your confirmation first) so Copilot Chat starts recording usage locally. A window reload may
+be required before data appears.
+
+This path never contacts GitHub's billing API and never requires a token. It's always an
+estimate: "premium requests" is a count of local request rows, and cost prefers Copilot's own
+reported credit value per row, falling back to a small built-in per-token pricing table only
+when that value is missing. The tooltip and JSON report always label which source produced a
+given snapshot.
 
 ## Known limitations
 
