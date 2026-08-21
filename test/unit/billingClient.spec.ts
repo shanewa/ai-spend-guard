@@ -68,6 +68,7 @@ describe("fetchPremiumRequestUsage", () => {
   });
 
   it.each([
+    [400, "bad_request"],
     [401, "unauthorized"],
     [403, "forbidden"],
     [404, "not_found"],

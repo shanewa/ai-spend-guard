@@ -48,9 +48,9 @@ Do not commit the token, put it in `package.json`, or add it to a script. Store 
 From the project root, use the development instructions for your environment:
 
 ```bash
-npm ci
-npm run compile
-npm test
+npm ci          # install dependencies
+npm run compile # compile TypeScript
+npm test        # run tests
 ```
 
 Then run the extension manually with `F5` in VS Code. Confirm the status bar, authentication flow, refresh command, usage report, diagnostics, and error handling work as expected. See [TESTING.md](TESTING.md).
@@ -82,11 +82,37 @@ The local VSIX is created at:
 dist-vsix/ai-spend-guard.vsix
 ```
 
-Install this file locally and test it before publishing:
+Install the locally packaged extension into your Windows VS Code installation and test it before publishing.
+
+### Windows PowerShell
+
+Run this from PowerShell:
+
+```powershell
+code --install-extension "C:\Users\shanewa\WORK\SBC\Code\ai-spend-guard\dist-vsix\ai-spend-guard.vsix"
+```
+
+Reload VS Code after installation if prompted.
+
+### VS Code user interface
+
+Alternatively:
+
+1. Open VS Code on Windows.
+2. Press `Ctrl+Shift+P`.
+3. Select `Extensions: Install from VSIX...`.
+4. Select `C:\Users\shanewa\WORK\SBC\Code\ai-spend-guard\dist-vsix\ai-spend-guard.vsix`.
+5. Reload VS Code if prompted.
+
+The WSL2 relative-path command below is only for environments where the `code` command is
+connected to the Windows VS Code installation:
 
 ```bash
 code --install-extension ./dist-vsix/ai-spend-guard.vsix
 ```
+
+If that command does not work from WSL2, use the Windows PowerShell command or the VS Code
+user interface above.
 
 ## 5. Sign in to `vsce`
 

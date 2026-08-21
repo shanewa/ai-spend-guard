@@ -9,6 +9,7 @@ import type {
 const API_BASE = "https://api.github.com";
 
 function statusToError(status: number): GuardError {
+  if (status === 400) return "bad_request";
   if (status === 401) return "unauthorized";
   if (status === 403) return "forbidden";
   if (status === 404) return "not_found";

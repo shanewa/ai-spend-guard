@@ -42,7 +42,10 @@ If the extension cannot resolve a valid GitHub session automatically, run:
 
 - `AI Spend Guard: Set/Update GitHub Access`
 
-Then provide a GitHub personal access token with the appropriate read access to Copilot billing data.
+If you need to use a token instead of the built-in GitHub login, set
+`aiSpendGuard.authMode` to `pat` in VS Code settings. Then provide a fine-grained GitHub PAT
+with **Account permissions > Plan: Read-only**. Create one at
+<https://github.com/settings/personal-access-tokens>.
 
 ## 4. Common commands
 

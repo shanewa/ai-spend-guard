@@ -58,6 +58,7 @@ export interface SpendSnapshot {
 
 export type GuardError =
   | "no_token"
+  | "bad_request"
   | "unauthorized"
   | "forbidden"
   | "not_found"

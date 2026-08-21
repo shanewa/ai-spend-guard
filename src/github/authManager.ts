@@ -55,7 +55,7 @@ export async function updateTokenInteractive(
 
   const pat = await vscode.window.showInputBox({
     title: "AI Spend Guard: GitHub Personal Access Token",
-    prompt: "Paste a fine-grained PAT with the 'Plan' (read-only) account permission.",
+    prompt: "Paste a GitHub fine-grained PAT with Account permissions > Plan: Read-only. Create one at https://github.com/settings/personal-access-tokens",
     password: true,
     ignoreFocusOut: true,
     validateInput: (value) => (value.trim().length === 0 ? "Token cannot be empty." : undefined)

@@ -58,7 +58,21 @@ AI Spend Guard needs a GitHub token that's allowed to read your own Copilot bill
 The token is sent only to `https://api.github.com` over HTTPS and is never written to disk,
 logged, or transmitted anywhere else.
 
+To force the personal access token flow, set `aiSpendGuard.authMode` to `pat` in VS Code
+settings, then run **AI Spend Guard: Set/Update GitHub Access**. Create a fine-grained GitHub
+PAT at <https://github.com/settings/personal-access-tokens> with **Account permissions >
+Plan: Read-only**. This GitHub PAT is different from the Azure DevOps PAT used to publish the
+extension.
+
 ## Known limitations
+
+AI Spend Guard only reads the personal-account billing endpoint
+(`/users/{username}/settings/billing/premium_request/usage`). GitHub Enterprise Managed User
+(EMU) accounts and other enterprise/organization-provisioned accounts are billed at the
+enterprise or organization level and cannot be queried through this endpoint — GitHub returns
+a `400 Unable to get billing usage data` error for these accounts even with a valid token. If
+you see this error, ask your GitHub organization/enterprise admin whether Copilot usage can be
+viewed through enterprise billing settings instead.
 
 GitHub's billing API reports how many premium requests you've *used*, but it does not expose
 your plan's total monthly allowance, so AI Spend Guard shows absolute usage and cost rather

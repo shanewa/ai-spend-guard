@@ -99,7 +99,7 @@ async function refresh(context: vscode.ExtensionContext, force: boolean): Promis
       statusBar.renderSnapshot(config.statusBarFormat, lastSnapshot);
       return;
     }
-    statusBar.renderError(`GitHub API error: ${result.error}`);
+    statusBar.renderError(`GitHub API error: ${result.error}${result.error === "bad_request" ? ". Check GitHub Copilot billing access and the requested billing period." : ""}`);
     return;
   }
 
